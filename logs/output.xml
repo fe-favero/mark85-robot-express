@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.12.3 on win32)" generated="2024-07-03T22:11:59.460560" rpa="false" schemaversion="5">
+<suite id="s1" name="Create" source="C:\QAx\projects\mark85-robot-express\tests\tasks\create.robot">
+<test id="s1-t1" name="Deve poder cadastrar uma nova tarefa" line="13">
+<kw name="Start Session" owner="base" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2024-07-03T22:12:00.919450" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\QAx\\projects\\mark85-robot-express\\logs\\browser\\traces\\cc094677-206a-4094-a765-b98c5ea8885e"}</msg>
+<msg time="2024-07-03T22:12:01.171677" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\QAx\\projects\\mark85-robot-express\\logs\\browser\\traces\\cc094677-206a-4094-a765-b98c5ea8885e"}</msg>
+<arg>browser=chromium</arg>
+<arg>headless=False</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2024-07-03T22:12:00.919450" elapsed="0.252227"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2024-07-03T22:12:01.908144" level="INFO">Successfully initialized new page object and opened url: http://localhost:3000</msg>
+<msg time="2024-07-03T22:12:01.908144" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2024-07-03T22:12:01.171677" elapsed="0.736467"/>
+</kw>
+<status status="PASS" start="2024-07-03T22:12:00.919450" elapsed="0.988694"/>
+</kw>
+<kw name="Get fixture" owner="base">
+<kw name="Load Json From File" owner="JSONLibrary">
+<msg time="2024-07-03T22:12:01.911859" level="INFO">${data} = {'create': {'user': {'name': 'Steve Jobs', 'email': 'jobs@apple.com', 'password': 'pwd123'}, 'task': {'name': 'Criar uma nova versão do Ipod', 'tags': ['ios', 'music', 'ipod']}}}</msg>
+<var>${data}</var>
+<arg>${EXECDIR}/resources/fixtures/${file_name}.json</arg>
+<arg>encoding=utf-8</arg>
+<doc>Load JSON from file.</doc>
+<status status="PASS" start="2024-07-03T22:12:01.911590" elapsed="0.000269"/>
+</kw>
+<return>
+<value>${data}[${scenario}]</value>
+<status status="PASS" start="2024-07-03T22:12:01.911859" elapsed="0.000000"/>
+</return>
+<msg time="2024-07-03T22:12:01.911859" level="INFO">${data} = {'user': {'name': 'Steve Jobs', 'email': 'jobs@apple.com', 'password': 'pwd123'}, 'task': {'name': 'Criar uma nova versão do Ipod', 'tags': ['ios', 'music', 'ipod']}}</msg>
+<var>${data}</var>
+<arg>tasks</arg>
+<arg>create</arg>
+<status status="PASS" start="2024-07-03T22:12:01.908144" elapsed="0.003715"/>
+</kw>
+<kw name="Clean user from database" owner="database">
+<arg>${data}[user][email]</arg>
+<status status="PASS" start="2024-07-03T22:12:01.911859" elapsed="0.236233"/>
+</kw>
+<kw name="Insert user from database" owner="database">
+<msg time="2024-07-03T22:12:02.202556" level="INFO">{'name': 'Steve Jobs', 'email': 'jobs@apple.com', 'password': 'pwd123'}</msg>
+<arg>${data}[user]</arg>
+<status status="PASS" start="2024-07-03T22:12:02.148092" elapsed="0.054464"/>
+</kw>
+<kw name="Submit login from" owner="LoginPage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2024-07-03T22:12:02.204976" level="INFO">Fills the text 'jobs@apple.com' in the given field.</msg>
+<arg>css=input[placeholder$=mail]</arg>
+<arg>${user}[email]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.202556" elapsed="0.063408"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2024-07-03T22:12:02.265964" level="INFO">Fills the text 'pwd123' in the given field.</msg>
+<arg>css=input[placeholder=Senha]</arg>
+<arg>${user}[password]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.265964" elapsed="0.017501"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2024-07-03T22:12:02.283465" level="INFO">Clicks the element 'css=button &gt;&gt; text=Entrar'.</msg>
+<arg>css=button &gt;&gt; text=Entrar</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.283465" elapsed="0.080187"/>
+</kw>
+<arg>${data}[user]</arg>
+<status status="PASS" start="2024-07-03T22:12:02.202556" elapsed="0.161096"/>
+</kw>
+<kw name="User should be logged in" owner="Header">
+<kw name="Split String" owner="String">
+<msg time="2024-07-03T22:12:02.365671" level="INFO">@{splitted_name} = [ Steve | Jobs ]</msg>
+<var>@{splitted_name}</var>
+<arg>${name}</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.365671" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-07-03T22:12:02.365671" level="INFO">['Steve', 'Jobs']</msg>
+<arg>${splitted_name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.365671" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2024-07-03T22:12:02.365671" level="INFO">${element} = css=header .right small</msg>
+<var>${element}</var>
+<arg>css=header .right small</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.365671" elapsed="0.000000"/>
+</kw>
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2024-07-03T22:12:02.468239" level="INFO">Waited for Element with selector css=header .right small at state visible</msg>
+<arg>${element}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.365671" elapsed="0.102568"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2024-07-03T22:12:02.500292" level="INFO">Text: 'Olá, Steve'</msg>
+<arg>${element}</arg>
+<arg>equal</arg>
+<arg>Olá, ${splitted_name}[0]</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.468239" elapsed="0.032053"/>
+</kw>
+<arg>${data}[user][name]</arg>
+<status status="PASS" start="2024-07-03T22:12:02.365671" elapsed="0.134621"/>
+</kw>
+<kw name="Go to task form" owner="Header">
+<kw name="Click" owner="Browser">
+<msg time="2024-07-03T22:12:02.500292" level="INFO">Clicks the element 'css=.button-add'.</msg>
+<arg>css=.button-add</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.500292" elapsed="0.060060"/>
+</kw>
+<status status="PASS" start="2024-07-03T22:12:02.500292" elapsed="0.061160"/>
+</kw>
+<kw name="Submit Task form" owner="TaskCreatePage">
+<kw name="Fill Text" owner="Browser">
+<msg time="2024-07-03T22:12:02.561452" level="INFO">Fills the text 'Criar uma nova versão do Ipod' in the given field.</msg>
+<arg>css=input[placeholder$=tarefa]</arg>
+<arg>${task}[name]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.561452" elapsed="0.021236"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2024-07-03T22:12:02.582688" level="INFO">${tags_element} = css=input[name=tags]</msg>
+<var>${tags_element}</var>
+<arg>css=input[name=tags]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.582688" elapsed="0.000000"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Fill Text" owner="Browser">
+<msg time="2024-07-03T22:12:02.582688" level="INFO">Fills the text 'ios' in the given field.</msg>
+<arg>${tags_element}</arg>
+<arg>${tag}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.582688" elapsed="0.022261"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-07-03T22:12:03.605599" level="INFO">Slept 1 second.</msg>
+<arg>1</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-07-03T22:12:02.604949" elapsed="1.000650"/>
+</kw>
+<kw name="Press Keys" owner="Browser">
+<arg>${tags_element}</arg>
+<arg>Enter</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:03.605599" elapsed="0.047357"/>
+</kw>
+<var name="${tag}">ios</var>
+<status status="PASS" start="2024-07-03T22:12:02.582688" elapsed="1.070268"/>
+</iter>
+<iter>
+<kw name="Fill Text" owner="Browser">
+<msg time="2024-07-03T22:12:03.652956" level="INFO">Fills the text 'music' in the given field.</msg>
+<arg>${tags_element}</arg>
+<arg>${tag}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:03.652956" elapsed="0.014400"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-07-03T22:12:04.667691" level="INFO">Slept 1 second.</msg>
+<arg>1</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-07-03T22:12:03.667356" elapsed="1.000335"/>
+</kw>
+<kw name="Press Keys" owner="Browser">
+<arg>${tags_element}</arg>
+<arg>Enter</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:04.667691" elapsed="0.023748"/>
+</kw>
+<var name="${tag}">music</var>
+<status status="PASS" start="2024-07-03T22:12:03.652956" elapsed="1.038483"/>
+</iter>
+<iter>
+<kw name="Fill Text" owner="Browser">
+<msg time="2024-07-03T22:12:04.694667" level="INFO">Fills the text 'ipod' in the given field.</msg>
+<arg>${tags_element}</arg>
+<arg>${tag}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:04.691439" elapsed="0.017155"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-07-03T22:12:05.711526" level="INFO">Slept 1 second.</msg>
+<arg>1</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-07-03T22:12:04.711207" elapsed="1.000319"/>
+</kw>
+<kw name="Press Keys" owner="Browser">
+<arg>${tags_element}</arg>
+<arg>Enter</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Types the given key combination into element found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:05.711526" elapsed="0.024190"/>
+</kw>
+<var name="${tag}">ipod</var>
+<status status="PASS" start="2024-07-03T22:12:04.691439" elapsed="1.044277"/>
+</iter>
+<var>${tag}</var>
+<value>@{task}[tags]</value>
+<status status="PASS" start="2024-07-03T22:12:02.582688" elapsed="3.153028"/>
+</for>
+<kw name="Click" owner="Browser">
+<msg time="2024-07-03T22:12:05.735716" level="INFO">Clicks the element 'css=button &gt;&gt; text=Cadastrar'.</msg>
+<arg>css=button &gt;&gt; text=Cadastrar</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2024-07-03T22:12:05.735716" elapsed="0.042762"/>
+</kw>
+<arg>${data}[task]</arg>
+<status status="PASS" start="2024-07-03T22:12:02.561452" elapsed="3.217026"/>
+</kw>
+<kw name="Task should be registered" owner="TasksPage">
+<kw name="Wait For Elements State" owner="Browser">
+<msg time="2024-07-03T22:12:05.894599" level="INFO">Waited for Element with selector css=.task-todo &gt;&gt; text=Criar uma nova versão do Ipod at state visible</msg>
+<arg>css=.task-todo &gt;&gt; text=${task_name}</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<status status="PASS" start="2024-07-03T22:12:05.778478" elapsed="0.116228"/>
+</kw>
+<arg>${data}[task][name]</arg>
+<status status="PASS" start="2024-07-03T22:12:05.778478" elapsed="0.116956"/>
+</kw>
+<kw name="Take Screenshot" owner="Browser" type="TEARDOWN">
+<msg time="2024-07-03T22:12:06.132681" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-1.png" width="800px"/&gt;&lt;/a&gt;</msg>
+<tag>PageContent</tag>
+<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
+<status status="PASS" start="2024-07-03T22:12:05.895434" elapsed="0.237247"/>
+</kw>
+<status status="PASS" start="2024-07-03T22:12:00.911445" elapsed="5.221236"/>
+</test>
+<doc>Cenários de cadastro de tarefas</doc>
+<status status="PASS" start="2024-07-03T22:11:59.462033" elapsed="6.771543"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Create">Create</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
